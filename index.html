@@ -11,7 +11,7 @@
     --verde-claro: #3db53d;
     --laranja: #e85d04;
     --amarelo: #f4c430;
-    --branco: #fff;
+    --branco: #f3f5ef;
     --cinza-claro: #f5f5f0;
     --cinza: #666;
     --texto: #1a1a1a;
@@ -26,7 +26,13 @@
     color: var(--texto);
     background: var(--branco);
     overflow-x: hidden;
+
+    background-image:
+radial-gradient(rgba(34,122,42,.03) 1px, transparent 1px);
+
+background-size:22px 22px;
   }
+
 .hero-image-box{
   width: 520px;
   height: 370px;
@@ -228,14 +234,20 @@
   }
 
   /* ── DIFERENCIAIS ── */
-  .diferenciais { background: var(--cinza-claro); }
+  .diferenciais{
+  background:
+    radial-gradient(rgba(42,122,42,.06) 1px, transparent 1px),
+    linear-gradient(180deg, #f7faf3 0%, #eef5ea 100%);
+  background-size:22px 22px, 100% 100%;
+}
   .cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 24px;
   }
   .card-dif {
-    background: var(--branco);
+    background: rgba(255,255,255,.78);
+border: 1px solid rgba(42,122,42,.10);
     border-radius: 20px;
     padding: 32px 24px;
     box-shadow: 0 4px 20px rgba(0,0,0,.06);
@@ -387,7 +399,7 @@
   grid-template-columns:1fr 1fr;
   gap:40px;
   align-items:center;
-  background:#fff;
+  background:#f3f7f2;
 }
 
 .delivery-content h2{
