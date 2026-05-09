@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bom Preço - Varejo e Atacado | Acará - PA</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  :root {
+    --verde: #2a7a2a;
+    --verde-claro: #3db53d;
+    --laranja: #e85d04;
+    --amarelo: #f4c430;
+    --branco: #fff;
+    --cinza-claro: #f5f5f0;
+    --cinza: #666;
+    --texto: #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    color: var(--texto);
+    background: var(--branco);
+    overflow-x: hidden;
+  }
+.hero-image-box{
+  width: 520px;
+  height: 370px;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0,0,0,.28);
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+}
+
+.hero-image-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+}
+
+@media (max-width:768px){
+  .hero{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .hero-image-box{
+    width:100%;
+    height:210px;
+  }
+}
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: var(--verde);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6vw;
+    height: 64px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.25);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo .badge {
+    background: var(--amarelo);
+    color: var(--verde);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    border-radius: 4px;
+  }
+  .nav-logo span {
+    color: var(--branco);
+    font-weight: 900;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.2;
+  }
+  nav ul {
+    list-style: none;
+    display: flex; gap: 28px;
+  }
+  nav ul a {
+    color: rgba(255,255,255,.85);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color .2s;
+  }
+  nav ul a:hover { color: var(--amarelo); }
+  .nav-cta {
+    background: var(--laranja);
+    color: #fff !important;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-weight: 900 !important;
+  }
+  .nav-cta:hover { background: #c44d00; color: #fff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--verde) 0%, #1a5c1a 60%, #0e3d0e 100%);
+    display: flex; align-items: center;
+    padding: 80px 6vw 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 580px;
+    animation: fadeUp .8s ease both;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--amarelo);
+    color: var(--verde);
+    font-weight: 900;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    line-height: .95;
+    color: var(--branco);
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--amarelo); }
+  .hero p {
+    color: rgba(255,255,255,.75);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    max-width: 460px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--laranja);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1rem;
+    transition: transform .2s, background .2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: #c44d00; transform: translateY(-2px); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,.4);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-outline:hover { border-color: var(--amarelo); background: rgba(255,255,255,.07); }
+  .hero-badge-wrap {
+    position: absolute; right: 6vw; bottom: 10%;
+    display: flex; flex-direction: column; gap: 16px; align-items: flex-end;
+    animation: fadeUp .8s .3s ease both;
+  }
+  .info-card {
+    background: rgba(255,255,255,.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 16px;
+    padding: 16px 22px;
+    color: #fff;
+    min-width: 200px;
+    text-align: center;
+  }
+  .info-card .ic-icon { font-size: 1.8rem; margin-bottom: 6px; }
+  .info-card strong { display: block; font-size: 1.1rem; font-weight: 900; }
+  .info-card small { opacity: .7; font-size: 0.82rem; }
+  .stars-row { color: var(--amarelo); font-size: 1.1rem; margin-bottom: 4px; }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 80px 6vw; }
+  .section-tag {
+    display: inline-block;
+    background: rgba(42,122,42,.1);
+    color: var(--verde);
+    font-weight: 900; font-size: 0.75rem;
+    text-transform: uppercase; letter-spacing: 2px;
+    padding: 4px 14px; border-radius: 30px;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1;
+    margin-bottom: 16px;
+    color: var(--texto);
+  }
+  .section-title span { color: var(--verde); }
+  .section-sub {
+    color: var(--cinza);
+    font-size: 1rem;
+    max-width: 520px;
+    line-height: 1.6;
+    margin-bottom: 48px;
+  }
+
+  /* ── DIFERENCIAIS ── */
+  .diferenciais { background: var(--cinza-claro); }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .card-dif {
+    background: var(--branco);
+    border-radius: 20px;
+    padding: 32px 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.06);
+    transition: transform .3s, box-shadow .3s;
+    border-top: 4px solid var(--verde);
+  }
+  .card-dif:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,.12); }
+  .card-dif .icon { font-size: 2.4rem; margin-bottom: 16px; }
+  .card-dif h3 { font-weight: 900; font-size: 1.1rem; margin-bottom: 8px; }
+  .card-dif p { color: var(--cinza); font-size: 0.9rem; line-height: 1.5; }
+
+  /* ── DEPARTAMENTOS ── */
+  .depto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+  }
+  .depto-item {
+    background: var(--cinza-claro);
+    border-radius: 16px;
+    padding: 28px 16px;
+    text-align: center;
+    cursor: default;
+    transition: background .2s, transform .2s;
+    border: 2px solid transparent;
+  }
+  .depto-item:hover { background: var(--verde); border-color: var(--verde); transform: scale(1.04); }
+  .depto-item:hover .depto-label { color: #fff; }
+  .depto-item:hover .depto-icon { transform: scale(1.15); }
+  .depto-icon { font-size: 2.4rem; margin-bottom: 12px; transition: transform .2s; display: block; }
+  .depto-label { font-weight: 700; font-size: 0.9rem; color: var(--texto); }
+
+  /* ── AVALIAÇÕES ── */
+  .avaliacoes { background: var(--verde); }
+  .avaliacoes .section-tag { background: rgba(255,255,255,.15); color: #fff; }
+  .avaliacoes .section-title { color: #fff; }
+  .avaliacoes .section-title span { color: var(--amarelo); }
+  .avaliacoes .section-sub { color: rgba(255,255,255,.7); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .review-card {
+    background: rgba(255,255,255,.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 20px;
+    padding: 28px 24px;
+    color: #fff;
+    transition: background .2s;
+  }
+  .review-card:hover { background: rgba(255,255,255,.17); }
+  .review-stars { color: var(--amarelo); font-size: 1rem; margin-bottom: 12px; }
+  .review-text { font-size: 0.95rem; line-height: 1.6; opacity: .9; margin-bottom: 16px; }
+  .review-author { font-weight: 700; font-size: 0.85rem; opacity: .7; }
+  .rating-big {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,.15);
+    border-radius: 50px; padding: 10px 24px;
+    margin-bottom: 36px;
+  }
+  .rating-big .num { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: #fff; line-height: 1; }
+  .rating-big .meta { color: rgba(255,255,255,.7); font-size: 0.85rem; }
+  .rating-big .meta strong { display: block; color: var(--amarelo); font-size: 1.1rem; }
+
+  /* ── INFORMAÇÕES ── */
+  .info-section {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .info-map {
+    border-radius: 24px; overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,.15);
+    height: 340px;
+  }
+  .info-map iframe { width: 100%; height: 100%; border: none; }
+  .info-list { display: flex; flex-direction: column; gap: 22px; }
+  .info-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px;
+    background: var(--cinza-claro);
+    border-radius: 16px;
+  }
+  .info-item .ii-icon {
+    background: var(--verde);
+    color: #fff;
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .info-item strong { display: block; font-weight: 900; margin-bottom: 2px; }
+  .info-item p { color: var(--cinza); font-size: 0.9rem; }
+  .info-item a { color: var(--verde); text-decoration: none; font-weight: 700; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0e2d0e;
+    color: rgba(255,255,255,.6);
+    padding: 40px 6vw 24px;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--amarelo);
+    letter-spacing: 3px;
+  }
+  footer p { font-size: 0.85rem; }
+  footer a { color: var(--verde-claro); text-decoration: none; }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    width: 58px; height: 58px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,.3);
+    text-decoration: none;
+    animation: pulse 2.5s infinite;
+    transition: transform .2s;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+  .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,.4); }
+    50%       { box-shadow: 0 4px 40px rgba(37,211,102,.7); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .hero-badge-wrap { display: none; }
+    .info-section { grid-template-columns: 1fr; }
+    .info-map { height: 240px; }
+  }
+
+  .delivery-section{
+  padding:80px 6vw;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+  background:#fff;
+}
+
+.delivery-content h2{
+  font-size:clamp(2.5rem,5vw,4rem);
+  line-height:1;
+  margin:16px 0;
+}
+
+.delivery-content h2 span{
+  color:var(--verde);
+}
+
+.delivery-content p{
+  color:var(--cinza);
+  font-size:1.1rem;
+  line-height:1.6;
+  margin-bottom:28px;
+  max-width:520px;
+}
+
+.delivery-image img{
+  width:100%;
+  border-radius:24px;
+  box-shadow:0 20px 50px rgba(0,0,0,.18);
+}
+
+@media(max-width:768px){
+  .delivery-section{
+    grid-template-columns:1fr;
+    padding:60px 24px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="badge">BOM PREÇO</div>
+    <span>Varejo &amp;<br>Atacado</span>
+  </div>
+  <ul>
+    <li><a href="#diferenciais">Diferenciais</a></li>
+    <li><a href="#departamentos">Departamentos</a></li>
+    <li><a href="#avaliacoes">Avaliações</a></li>
+    <li><a href="#contato">Contato</a></li>
+    <li><a href="tel:+5591991236550" class="nav-cta">📞 Ligar agora</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+
+  <div class="hero-content">
+
+    <span class="hero-tag">📍 Acará – Pará · Desde sempre</span>
+
+    <h1>
+      O Melhor<br>
+      Preço da<br>
+      <span>Região</span>
+    </h1>
+
+    <p>
+      Varejo e Atacado com grande variedade de produtos:
+      eletrodomésticos, ferramentas, alimentos e muito mais.
+      Venha conhecer!
+    </p>
+
+    <div class="hero-btns">
+      <a href="#departamentos" class="btn-primary">
+        🛒 Ver departamentos
+      </a>
+
+      <a href="#contato" class="btn-outline">
+        Como chegar
+      </a>
+    </div>
+
+  </div>
+
+  <div class="hero-image-box">
+    <img src="imagens-fachada.png" alt="Bom Preço Supermercado">
+  </div>
+
+  <div class="hero-badge-wrap">
+
+    <div class="info-card">
+      <div class="ic-icon">⭐</div>
+      <div class="stars-row">★★★★★</div>
+      <strong>4,4 / 5,0</strong>
+      <small>98 avaliações no Google</small>
+    </div>
+
+    <div class="info-card">
+      <div class="ic-icon">🕗</div>
+      <strong>Aberto hoje</strong>
+      <small>Até às 20:00</small>
+    </div>
+
+    <div class="info-card">
+      <div class="ic-icon">🏪</div>
+      <strong>Varejo &amp; Atacado</strong>
+      <small>Para você e sua empresa</small>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="diferenciais" id="diferenciais">
+  <div>
+    <span class="section-tag">Por que escolher a gente</span>
+    <h2 class="section-title">Nossos <span>Diferenciais</span></h2>
+    <p class="section-sub">Mais de 8 anos servindo a comunidade com qualidade, variedade e sempre buscando melhorar o atendimento.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card-dif">
+      <div class="icon">💰</div>
+      <h3>Melhor Preço</h3>
+      <p>Produtos com preços competitivos tanto no varejo quanto no atacado, para você economizar sempre.</p>
+    </div>
+    <div class="card-dif">
+      <div class="icon">📦</div>
+      <h3>Grande Variedade</h3>
+      <p>Eletrodomésticos, ferramentas Stihl, alimentos, utilidades domésticas e muito mais em um só lugar.</p>
+    </div>
+    <div class="card-dif">
+      <div class="icon">😊</div>
+      <h3>Atendimento Qualificado</h3>
+      <p>Nossa equipe é educada e prestativa, pronta para ajudar você a encontrar o produto ideal.</p>
+    </div>
+    <div class="card-dif">
+      <div class="icon">🥩</div>
+      <h3>Promoções Frequentes</h3>
+      <p>Fique de olho nas nossas promoções, especialmente nas carnes e eletrodomésticos com descontos especiais.</p>
+    </div>
+    <div class="card-dif">
+      <div class="icon">🏢</div>
+      <h3>Varejo &amp; Atacado</h3>
+      <p>Atendemos tanto o consumidor final quanto empresas e revendedores com condições especiais no atacado.</p>
+    </div>
+    <div class="card-dif">
+      <div class="icon">📍</div>
+      <h3>Localização Privilegiada</h3>
+      <p>Situado na BR-155 em Guajará-Miri, Acará – PA, com fácil acesso e amplo estacionamento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEPARTAMENTOS -->
+<section id="departamentos">
+  <span class="section-tag">O que vendemos</span>
+  <h2 class="section-title">Nossos <span>Departamentos</span></h2>
+  <p class="section-sub">Encontre tudo o que precisa em um só lugar, do alimento à ferramenta profissional.</p>
+  <div class="depto-grid">
+    <div class="depto-item">
+      <span class="depto-icon">🫙</span>
+      <span class="depto-label">Alimentos</span>
+    </div>
+    <div class="depto-item">
+      <span class="depto-icon">🥩</span>
+      <span class="depto-label">Açougue</span>
+    </div>
+    <div class="depto-item">
+      <span class="depto-icon">🍳</span>
+      <span class="depto-label">Eletrodomésticos</span>
+    </div>
+    <div class="depto-item">
+      <span class="depto-icon">🔧</span>
+      <span class="depto-label">Ferramentas</span>
+    </div>
+    <div class="depto-item">
+      <span class="depto-icon">🌿</span>
+      <span class="depto-label">Motosserras Stihl</span>
+    </div>
+    <div class="depto-item">
+      <span class="depto-icon">🏠</span>
+      <span class="depto-label">Utilidades Domésticas</span>
+    </div>
+    <div class="depto-item">
+      <span class="depto-icon">💡</span>
+      <span class="depto-label">Elétrica &amp; LED</span>
+    </div>
+    <div class="depto-item">
+      <span class="depto-icon">🧹</span>
+      <span class="depto-label">Limpeza</span>
+    </div>
+  </div>
+</section>
+
+<section class="delivery-section">
+  <div class="delivery-content">
+    <span class="section-tag">🚚 Entrega disponível</span>
+    <h2>Entregamos em <span>diversas regiões</span></h2>
+    <p>Compras acima de R$200 com entregas para ramais e comunidades da região.</p>
+    <a href="https://wa.me/5591991236550" class="btn-primary">Pedir no WhatsApp</a>
+  </div>
+
+  <div class="delivery-image">
+    <img src="imagens-entregas.png" alt="Entregas Bom Preço">
+  </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+<section class="avaliacoes" id="avaliacoes">
+  <span class="section-tag">O que dizem nossos clientes</span>
+  <h2 class="section-title">Avaliações <span>Reais</span></h2>
+  <div class="rating-big">
+    <span class="num">4,4</span>
+    <div class="meta">
+      <strong>★★★★★</strong>
+      98 avaliações no Google Maps
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Comércio com ótimo preço, boa variedade de produtos e bom atendimento. Recomendo!"</p>
+      <span class="review-author">— Cliente do Google Maps</span>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Um lugar agradável com pessoas bastante educadas e um bom atendimento. Sempre que preciso, volto aqui."</p>
+      <span class="review-author">— Eliane Elaine Borges dos Anjos</span>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Muito bom, ainda mais quando a carne está em promoção! Vale muito a pena vir conferir."</p>
+      <span class="review-author">— Jhully Maiara</span>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Sempre melhorando e dando um melhor atendimento. Gosto de ver o esforço do proprietário em oferecer o melhor."</p>
+      <span class="review-author">— Joquebede Lima · Local Guide</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO / INFORMAÇÕES -->
+<section id="contato">
+  <span class="section-tag">Venha nos visitar</span>
+  <h2 class="section-title">Como nos <span>Encontrar</span></h2>
+  <p class="section-sub">Estamos localizados na BR-155 em Guajará-Miri, Acará – PA. Fácil acesso com amplo estacionamento.</p>
+  <div class="info-section">
+    <div class="info-map">
+      <iframe
+  src="https://www.google.com/maps?q=BOM%20PRE%C3%87O%20SUPERMERCADO%20BR-155%20310%20Guajar%C3%A1-Miri%20Acar%C3%A1%20PA&output=embed"
+  allowfullscreen=""
+  loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+    </div>
+    <div class="info-list">
+      <div class="info-item">
+        <div class="ii-icon">📍</div>
+        <div>
+          <strong>Endereço</strong>
+          <p>BR-155, 310 – Guajará-Miri<br>Acará – PA, 68690-000</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="ii-icon">📞</div>
+        <div>
+          <strong>Telefone / WhatsApp</strong>
+          <p><a href="tel:+5591991236550">(91) 99123-6550</a></p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="ii-icon">🕗</div>
+        <div>
+          <strong>Horário de Funcionamento</strong>
+          <p>Segunda a Sábado: abertura até 20:00<br>Consulte horários especiais</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="ii-icon">🌐</div>
+        <div>
+          <strong>Código Plus / Plus Code</strong>
+          <p>9MR6+3F Guajará-Miri, Acará – PA</p>
+        </div>
+      </div>
+      <a href="https://wa.me/5591991236550?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20os%20produtos%20do%20Bom%20Preço." target="_blank" class="btn-primary" style="align-self:flex-start">
+        💬 Falar pelo WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">BOM PREÇO</div>
+  <p>Varejo e Atacado · BR-155, 310 – Guajará-Miri, Acará – PA</p>
+  <p style="font-size:.8rem;opacity:.5;">© 2026 Bom Preço Supermercado. Todos os direitos reservados.</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/5591991236550?text=Olá!%20Gostaria%20de%20mais%20informações." target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.476 2.027 7.785L0 32l8.454-2.017A15.938 15.938 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 01-6.74-1.834l-.483-.287-4.998 1.193 1.215-4.859-.314-.499A13.265 13.265 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.854c-.398-.199-2.356-1.162-2.72-1.295-.364-.132-.629-.199-.894.199-.265.398-1.028 1.295-1.26 1.56-.232.265-.464.298-.862.1-.398-.199-1.68-.619-3.2-1.975-1.183-1.055-1.981-2.358-2.213-2.756-.232-.398-.025-.613.174-.811.179-.178.398-.465.597-.697.199-.232.265-.398.398-.664.132-.265.066-.497-.033-.696-.1-.199-.894-2.153-1.225-2.948-.323-.774-.65-.669-.894-.682l-.762-.013c-.265 0-.696.1-1.061.497s-1.393 1.362-1.393 3.322 1.427 3.854 1.626 4.119c.199.265 2.808 4.285 6.806 6.011.951.411 1.693.657 2.272.841.954.304 1.823.261 2.509.158.766-.114 2.356-.963 2.688-1.893.333-.93.333-1.727.232-1.893-.1-.166-.364-.265-.762-.464z"/>
+  </svg>
+</a>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animation = 'fadeUp .6s ease both';
+        e.target.style.opacity = '1';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card-dif, .depto-item, .review-card, .info-item').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
