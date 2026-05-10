@@ -361,19 +361,75 @@ border: 1px solid rgba(42,122,42,.10);
   footer a { color: var(--verde-claro); text-decoration: none; }
 
   /* ── WHATSAPP FLOAT ── */
-  .wa-float {
-    position: fixed; bottom: 28px; right: 28px; z-index: 200;
-    width: 58px; height: 58px;
-    background: #25d366;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 4px 20px rgba(0,0,0,.3);
-    text-decoration: none;
-    animation: pulse 2.5s infinite;
-    transition: transform .2s;
+  .social-float{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  z-index:999;
+}
+
+.float-btn{
+  width:62px;
+  height:62px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  color:#fff;
+  font-size:1.5rem;
+  font-weight:800;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,.18);
+
+  transition:
+  transform .25s ease,
+  box-shadow .25s ease;
+}
+
+.float-btn:hover{
+  transform:translateY(-5px) scale(1.08);
+
+  box-shadow:
+  0 14px 35px rgba(0,0,0,.25);
+}
+
+.whatsapp{
+  background:#25D366;
+}
+
+.instagram{
+  background:linear-gradient(
+    135deg,
+    #833AB4,
+    #FD1D1D,
+    #FCAF45
+  );
+}
+
+.facebook{
+  background:#1877F2;
+  font-family:Arial;
+}
+
+@media (max-width:768px){
+
+  .social-float{
+    right:14px;
+    bottom:14px;
+    gap:10px;
   }
-  .wa-float:hover { transform: scale(1.1); }
-  .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+
+  .float-btn{
+    width:54px;
+    height:54px;
+    font-size:1.3rem;
+  }
+}
 
   /* ── ANIMATIONS ── */
   @keyframes fadeUp {
@@ -699,11 +755,27 @@ border: 1px solid rgba(42,122,42,.10);
 </footer>
 
 <!-- WHATSAPP FLOAT -->
-<a class="wa-float" href="https://wa.me/5591991236550?text=Olá!%20Gostaria%20de%20mais%20informações." target="_blank" aria-label="WhatsApp">
-  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-    <path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.476 2.027 7.785L0 32l8.454-2.017A15.938 15.938 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 01-6.74-1.834l-.483-.287-4.998 1.193 1.215-4.859-.314-.499A13.265 13.265 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.854c-.398-.199-2.356-1.162-2.72-1.295-.364-.132-.629-.199-.894.199-.265.398-1.028 1.295-1.26 1.56-.232.265-.464.298-.862.1-.398-.199-1.68-.619-3.2-1.975-1.183-1.055-1.981-2.358-2.213-2.756-.232-.398-.025-.613.174-.811.179-.178.398-.465.597-.697.199-.232.265-.398.398-.664.132-.265.066-.497-.033-.696-.1-.199-.894-2.153-1.225-2.948-.323-.774-.65-.669-.894-.682l-.762-.013c-.265 0-.696.1-1.061.497s-1.393 1.362-1.393 3.322 1.427 3.854 1.626 4.119c.199.265 2.808 4.285 6.806 6.011.951.411 1.693.657 2.272.841.954.304 1.823.261 2.509.158.766-.114 2.356-.963 2.688-1.893.333-.93.333-1.727.232-1.893-.1-.166-.364-.265-.762-.464z"/>
-  </svg>
-</a>
+<div class="social-float">
+
+  <a href="https://wa.me/5591991236550"
+     class="float-btn whatsapp"
+     target="_blank">
+     💬
+  </a>
+
+  <a href="https://www.instagram.com/bomprecoalcaviaria"
+     class="float-btn instagram"
+     target="_blank">
+     📸
+  </a>
+
+  <a href="https://www.facebook.com/bomprecovarejoeatacadoacara/?locale=pt_BR"
+     class="float-btn facebook"
+     target="_blank">
+     f
+  </a>
+
+</div>
 
 <script>
   // Scroll animations
